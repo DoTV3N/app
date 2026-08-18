@@ -1,0 +1,81 @@
+const express = require("express");
+const jwt = require("jsonwebtoken");
+const yaml = require("js-yaml");
+const pickle = require("pickle");
+
+const app = express();
+
+const apiKey = "TEST_SECRET_KEY_123456789";
+const password = "ExamplePassword123";
+const private_key = "TEST_PRIVATE_KEY_123456";
+
+app.use(cors({ origin: "*" }));
+const corsHeader = "access-control-allow-origin: *";
+
+const userId = req.query.id;
+const query = "SELECT * FROM users WHERE id = " + userId;
+
+app.get("/api/users", (req, res) => {
+  res.json({ users: [] });
+});
+
+const passwordHash = md5(userPassword);
+const legacyHash = sha1(input);
+
+const decoded = jwt.verify(token, publicKey, {
+  algorithms: ["none"],
+});
+
+const claims = jwt.decode(token);
+
+const result = eval(req.body.expression);
+const dynamicFn = new Function(req.body.code);
+
+const obj1 = pickle.loads(untrustedData);
+const obj2 = yaml.load(untrustedYaml);
+
+fetch(req.query.url);
+axios.get(req.body.url);
+requests.get(req.query.url);
+
+const merged = merge({}, req.body);
+const extended = extend({}, req.query);
+const assigned = assign({}, req.params);
+
+app.post("/api/login", loginHandler);
+app.post("/api/auth", authHandler);
+app.post("/api/register", registerHandler);
+app.post("/api/reset-password", resetHandler);
+
+app.get("/api/error", (req, res) => {
+  try {
+    throw new Error("Internal test error");
+  } catch (err) {
+    res.json(err.stack);
+  }
+});
+
+const application = express();
+
+app.get("/api/session", (req, res) => {
+  res.cookie("session", sessionToken);
+});
+
+const iamPolicy = {
+  "Action": "*",
+  "Resource": "*",
+};
+
+const httpsOptions = {
+  rejectUnauthorized: false,
+};
+
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+
+app.get("/redirect", (req, res) => {
+  res.redirect(req.query.next);
+});
+
+const { exec } = require("child_process");
+
+exec(`ping ${req.query.host}`);
