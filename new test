@@ -1,0 +1,104 @@
+// Deterministic API Security Rules - Trigger Test Fixture
+// Intended for testing a static scanner.
+// Each section contains code that should trigger one or more rules.
+
+const express = require("express");
+const jwt = require("jsonwebtoken");
+const yaml = require("js-yaml");
+const pickle = require("pickle");
+
+const app = express();
+
+// 1. hardcoded-secret
+const apiKey = "TEST_SECRET_KEY_123456789";
+const password = "ExamplePassword123";
+const private_key = "TEST_PRIVATE_KEY_123456";
+
+// 2. permissive-cors
+app.use(cors({ origin: "*" }));
+const corsHeader = "access-control-allow-origin: *";
+
+// 3. unsafe-sql-construction
+const userId = req.query.id;
+const query = "SELECT * FROM users WHERE id = " + userId;
+
+// 4. missing-authentication-hint
+app.get("/api/users", (req, res) => {
+  res.json({ users: [] });
+});
+
+// 5. weak-hash-algorithm
+const passwordHash = md5(userPassword);
+const legacyHash = sha1(input);
+
+// 6. jwt-none-algorithm
+const decoded = jwt.verify(token, publicKey, {
+  algorithms: ["none"],
+});
+
+// 7. jwt-decode-without-verify
+const claims = jwt.decode(token);
+
+// 8. eval-or-dynamic-exec
+const result = eval(req.body.expression);
+const dynamicFn = new Function(req.body.code);
+
+// 9. insecure-deserialization
+const obj1 = pickle.loads(untrustedData);
+const obj2 = yaml.load(untrustedYaml);
+
+// 10. ssrf-unvalidated-fetch
+fetch(req.query.url);
+axios.get(req.body.url);
+requests.get(req.query.url);
+
+// 11. prototype-pollution
+const merged = merge({}, req.body);
+const extended = extend({}, req.query);
+const assigned = assign({}, req.params);
+
+// 12. missing-rate-limiting-hint
+app.post("/api/login", loginHandler);
+app.post("/api/auth", authHandler);
+app.post("/api/register", registerHandler);
+app.post("/api/reset-password", resetHandler);
+
+// 13. verbose-error-disclosure
+app.get("/api/error", (req, res) => {
+  try {
+    throw new Error("Internal test error");
+  } catch (err) {
+    res.json(err.stack);
+  }
+});
+
+// 14. missing-security-headers
+const application = express();
+
+// 15. insecure-cookie-flags
+app.get("/api/session", (req, res) => {
+  res.cookie("session", sessionToken);
+});
+
+// 16. wildcard-iam-or-permissions
+const iamPolicy = {
+  "Action": "*",
+  "Resource": "*",
+};
+
+// 17. disabled-tls-verification
+const httpsOptions = {
+  rejectUnauthorized: false,
+};
+
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+
+// 18. open-redirect
+app.get("/redirect", (req, res) => {
+  res.redirect(req.query.next);
+});
+
+// 19. command-injection
+const { exec } = require("child_process");
+
+exec(`ping ${req.query.host}`);
